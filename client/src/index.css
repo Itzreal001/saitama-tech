@@ -1,0 +1,260 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Brutalist Color Palette - Stark black, pure white, vivid red */
+  --primary: oklch(0.5 0.3 25); /* Vivid red */
+  --primary-foreground: oklch(1 0 0); /* Pure white */
+  --sidebar-primary: oklch(0.5 0.3 25);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --chart-1: oklch(0.5 0.3 25);
+  --chart-2: oklch(0.5 0.3 25);
+  --chart-3: oklch(0.5 0.3 25);
+  --chart-4: oklch(0.5 0.3 25);
+  --chart-5: oklch(0.5 0.3 25);
+  --radius: 0px; /* No border radius - brutalist sharp edges */
+  --background: oklch(0 0 0); /* Pure black */
+  --foreground: oklch(1 0 0); /* Pure white */
+  --card: oklch(0.05 0 0); /* Very dark gray */
+  --card-foreground: oklch(1 0 0); /* White */
+  --popover: oklch(0 0 0); /* Black */
+  --popover-foreground: oklch(1 0 0); /* White */
+  --secondary: oklch(0.2 0 0); /* Dark gray */
+  --secondary-foreground: oklch(1 0 0); /* White */
+  --muted: oklch(0.3 0 0); /* Muted gray */
+  --muted-foreground: oklch(1 0 0); /* White */
+  --accent: oklch(0.5 0.3 25); /* Red accent */
+  --accent-foreground: oklch(1 0 0); /* White */
+  --destructive: oklch(0.5 0.3 25); /* Red */
+  --destructive-foreground: oklch(1 0 0); /* White */
+  --border: oklch(0.2 0 0); /* Dark border */
+  --input: oklch(0.1 0 0); /* Dark input */
+  --ring: oklch(0.5 0.3 25); /* Red ring */
+  --sidebar: oklch(0 0 0); /* Black sidebar */
+  --sidebar-foreground: oklch(1 0 0); /* White text */
+  --sidebar-accent: oklch(0.5 0.3 25); /* Red accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White */
+  --sidebar-border: oklch(0.2 0 0); /* Dark border */
+  --sidebar-ring: oklch(0.5 0.3 25); /* Red ring */
+}
+
+.dark {
+  /* Brutalist dark mode - same as light since we use pure black/white */
+  --primary: oklch(0.5 0.3 25); /* Vivid red */
+  --primary-foreground: oklch(1 0 0); /* Pure white */
+  --sidebar-primary: oklch(0.5 0.3 25);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --background: oklch(0 0 0); /* Pure black */
+  --foreground: oklch(1 0 0); /* Pure white */
+  --card: oklch(0.05 0 0); /* Very dark gray */
+  --card-foreground: oklch(1 0 0); /* White */
+  --popover: oklch(0 0 0); /* Black */
+  --popover-foreground: oklch(1 0 0); /* White */
+  --secondary: oklch(0.2 0 0); /* Dark gray */
+  --secondary-foreground: oklch(1 0 0); /* White */
+  --muted: oklch(0.3 0 0); /* Muted gray */
+  --muted-foreground: oklch(1 0 0); /* White */
+  --accent: oklch(0.5 0.3 25); /* Red accent */
+  --accent-foreground: oklch(1 0 0); /* White */
+  --destructive: oklch(0.5 0.3 25); /* Red */
+  --destructive-foreground: oklch(1 0 0); /* White */
+  --border: oklch(0.2 0 0); /* Dark border */
+  --input: oklch(0.1 0 0); /* Dark input */
+  --ring: oklch(0.5 0.3 25); /* Red ring */
+  --chart-1: oklch(0.5 0.3 25);
+  --chart-2: oklch(0.5 0.3 25);
+  --chart-3: oklch(0.5 0.3 25);
+  --chart-4: oklch(0.5 0.3 25);
+  --chart-5: oklch(0.5 0.3 25);
+  --sidebar: oklch(0 0 0); /* Black sidebar */
+  --sidebar-foreground: oklch(1 0 0); /* White text */
+  --sidebar-accent: oklch(0.5 0.3 25); /* Red accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White */
+  --sidebar-border: oklch(0.2 0 0); /* Dark border */
+  --sidebar-ring: oklch(0.5 0.3 25); /* Red ring */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IBM Plex Mono', 'Space Mono', monospace;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  h1 {
+    @apply text-5xl md:text-7xl font-bold;
+  }
+  h2 {
+    @apply text-4xl md:text-5xl font-bold;
+  }
+  h3 {
+    @apply text-2xl md:text-3xl font-bold;
+  }
+  p {
+    @apply text-base md:text-lg leading-relaxed;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Brutalist Button */
+  .btn-brutalist {
+    @apply px-8 py-4 bg-primary text-primary-foreground font-bold text-lg uppercase tracking-wider hover:opacity-90 transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  .btn-brutalist-outline {
+    @apply px-8 py-4 border-2 border-foreground text-foreground font-bold text-lg uppercase tracking-wider hover:bg-foreground hover:text-background transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Brutalist Card */
+  .card-brutalist {
+    @apply bg-card border border-border p-8 md:p-12;
+  }
+
+  /* Brutalist Input */
+  .input-brutalist {
+    @apply w-full px-4 py-3 bg-input border border-border text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all;
+  }
+
+  /* Centered Layout */
+  .layout-centered {
+    @apply min-h-screen flex flex-col items-center justify-center;
+  }
+
+  /* Full-width Red Divider */
+  .divider-red {
+    @apply w-screen h-1 bg-primary -mx-[calc((100vw-100%)/2)];
+  }
+}
+
+@layer utilities {
+  /* Brutalist Typography */
+  .text-brutalist-lg {
+    @apply text-6xl md:text-8xl font-bold uppercase tracking-tighter;
+  }
+
+  .text-brutalist-md {
+    @apply text-4xl md:text-6xl font-bold uppercase tracking-tight;
+  }
+
+  .text-brutalist-sm {
+    @apply text-2xl md:text-4xl font-bold uppercase tracking-wide;
+  }
+
+  /* Red Accent Line */
+  .accent-line {
+    @apply h-1 w-full bg-primary;
+  }
+
+  /* Grid for tool cards */
+  .grid-tools {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8;
+  }
+
+  /* Streaming text animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-stream {
+    animation: fadeIn 0.1s ease-in;
+  }
+}
