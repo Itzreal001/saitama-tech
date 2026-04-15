@@ -1,39 +1,27 @@
-// src/const.ts
-
 export { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
 
 /**
- * Environment variables (Vite)
+ * Google OAuth Configuration
  */
-const OAUTH_PORTAL_URL = import.meta.env.VITE_OAUTH_PORTAL_URL as string;
-const APP_ID = import.meta.env.VITE_APP_ID as string;
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
-/**
- * Validate required env vars early (prevents runtime crashes)
- */
-if (!OAUTH_PORTAL_URL) {
-  throw new Error("Missing VITE_OAUTH_PORTAL_URL in .env file");
-}
-
-if (!APP_ID) {
-  throw new Error("Missing VITE_APP_ID in .env file");
+if (!GOOGLE_CLIENT_ID) {
+  throw new Error("Missing VITE_GOOGLE_CLIENT_ID in environment variables.");
 }
 
 /**
- * Generate login URL dynamically
- * Uses current origin for redirect consistency
+ * Generate Google OAuth Login URL
  */
 export const getLoginUrl = (): string => {
-  const redirectUri = `${window.location.origin}/api/oauth/callback`;
-  const state = btoa(redirectUri);
+  const redirectUri = `${window.location.origin}/auth/callback`;
 
-  // SAFE URL construction (prevents Invalid URL error)
-  const url = new URL("/app-auth", OAUTH_PORTAL_URL);
-
-  url.searchParams.set("appId", APP_ID);
-  url.searchParams.set("redirectUri", redirectUri);
-  url.searchParams.set("state", state);
-  url.searchParams.set("type", "signIn");
+  const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  url.searchParams.set("client_id", GOOGLE_CLIENT_ID);
+  url.searchParams.set("redirect_uri", redirectUri);
+  url.searchParams.set("response_type", "token");
+  url.searchParams.set("scope", "openid email profile");
+  url.searchParams.set("include_granted_scopes", "true");
+  url.searchParams.set("prompt", "select_account");
 
   return url.toString();
 };
